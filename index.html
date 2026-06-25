@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>DriftScore Pro</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:radial-gradient(circle,#111,#000);
+color:white;
+}
+
+header{
+background:linear-gradient(90deg,#ff0000,#7a0000);
+padding:18px;
+text-align:center;
+font-size:24px;
+font-weight:bold;
+box-shadow:0 0 20px red;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:15px;
+margin-bottom:15px;
+border-radius:12px;
+border:1px solid rgba(255,0,0,0.3);
+}
+
+input,button{
+width:100%;
+padding:10px;
+margin:5px 0;
+border-radius:6px;
+border:none;
+}
+
+button{
+background:red;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #333;
+padding:8px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>🏁 DRIFTSCORE ESPORT</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Ajouter un run</h2>
+
+<input id="pilote" placeholder="Nom du pilote">
+<input id="voiture" placeholder="Voiture">
+
+<input id="d" type="number" placeholder="Difficulté /10">
+<input id="p" type="number" placeholder="Propreté /10">
+<input id="t" type="number" placeholder="Trajectoire /10">
+<input id="f" type="number" placeholder="Freestyle /10">
+<input id="v" type="number" placeholder="Note viewers /10">
+
+<button onclick="addRun()">Ajouter</button>
+</div>
+
+<div class="card">
+<h2>Classement</h2>
+
+<table>
+<thead>
+<tr>
+<th>Pilote</th>
+<th>Voiture</th>
+<th>Score total /50</th>
+<th>Note finale /20</th>
+</tr>
+</thead>
+<tbody id="table"></tbody>
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+let runs=[];
+
+function addRun(){
+
+let jury =
++document.getElementById("d").value +
++document.getElementById("p").value +
++document.getElementById("t").value +
++document.getElementById("f").value;
+
+let viewers = +document.getElementById("v").value;
+
+// SCORE TOTAL (tout ensemble)
+let finalScore = ((jury/40)*14) + ((viewers/10)*6);
+
+runs.push({
+pilote:pilote.value,
+voiture:voiture.value,
+jury:jury,
+viewers:viewers,
+final:finalScore.toFixed(1)
+});
+
+render();
+}
+
+function render(){
+
+let html="";
+
+runs.forEach(r=>{
+
+html+=`
+<tr>
+<td>${r.pilote}</td>
+<td>${r.voiture}</td>
+<td>${r.jury}/40 + ${r.viewers}/10</td>
+<td>${r.final}/20</td>
+</tr>
+`;
+
+});
+
+table.innerHTML=html;
+}
+
+</script>
+
+</body>
+</html>
